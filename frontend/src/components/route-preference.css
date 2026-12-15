@@ -1,0 +1,225 @@
+/* Вибір «дешевше ↔ швидше» на сторінці маршруту: ряд кнопок однакового розміру */
+.route-pref {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.route-pref h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* однакові колонки й однакова висота кнопок; підсвітка вибраної ковзає між ними */
+.route-pref__stops {
+  --gap: 12px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-pref__stops > li {
+  display: grid;
+  position: relative;
+  z-index: 1;
+}
+
+.route-pref__stops::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+  border-radius: 12px;
+  background: var(--brand-tint);
+  box-shadow: inset 0 0 0 2px var(--brand), 0 12px 22px -16px rgba(11, 93, 67, 0.6);
+  transform: translate3d(calc(var(--i) * (100% + var(--gap))), 0, 0);
+  transition: transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.route-pref__stop {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  min-height: 124px;
+  padding: 16px 44px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.route-pref__stop:hover {
+  border-color: var(--brand-border);
+  background: rgba(13, 107, 76, 0.05);
+  transform: translate3d(0, -2px, 0);
+}
+
+.route-pref__stop:active {
+  transform: translate3d(0, 0, 0) scale3d(0.98, 0.98, 1);
+}
+
+.route-pref__stop:focus-visible {
+  outline: 3px solid var(--brand-strong);
+  outline-offset: 2px;
+}
+
+.route-pref__stop--active,
+.route-pref__stop--active:hover {
+  border-color: transparent;
+  background: transparent;
+  transform: none;
+}
+
+/* галочка в куті вибраної кнопки */
+.route-pref__stop::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+  opacity: 0;
+  transform: scale3d(0.4, 0.4, 1);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.route-pref__stop--active::after {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+}
+
+.route-pref__stop-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.route-pref__stop--active .route-pref__stop-name {
+  color: var(--brand-strong);
+}
+
+.route-pref__stop-price {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-pref__stop--active .route-pref__stop-price {
+  animation: route-pref-pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes route-pref-pop {
+  0% {
+    transform: scale3d(0.9, 0.9, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.route-pref__stop-meta,
+.route-pref__stop-delta {
+  font-size: 13px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.route-pref__stop-delta {
+  color: var(--muted);
+}
+
+/* товари, яких немає в цьому варіанті: червоні мітки, щоб одразу було видно, чого не вистачає */
+.route-pref__gone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.route-pref__gone-title {
+  flex-basis: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.route-pref__gone-item {
+  max-width: 100%;
+  padding: 2px 8px;
+  border: 1px solid var(--danger-border);
+  border-radius: 8px;
+  background: var(--danger-soft);
+  color: #b3261e;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.route-pref__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* вузькі екрани: кнопки одна під одною, підсвітка стає фоном самої вибраної кнопки */
+@media (max-width: 700px) {
+  .route-pref {
+    padding: 16px;
+  }
+
+  .route-pref__stops {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .route-pref__stops::before {
+    display: none;
+  }
+
+  .route-pref__stop {
+    min-height: 0;
+  }
+
+  .route-pref__stop--active,
+  .route-pref__stop--active:hover {
+    border-color: var(--brand);
+    background: var(--brand-tint);
+    box-shadow: inset 0 0 0 1px var(--brand);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-pref__stop:hover,
+  .route-pref__stop:active {
+    transform: none;
+  }
+
+  .route-pref *,
+  .route-pref *::before,
+  .route-pref *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
