@@ -281,6 +281,11 @@ body.is-leaving .main-content {
   padding: 36px 40px 56px;
 }
 
+.section--route {
+  max-width: 1640px;
+  padding: 28px 24px 56px;
+}
+
 .demo-grid {
   display: grid;
   gap: 24px;
@@ -3539,7 +3544,7 @@ optgroup {
 .route-map {
   width: 100%;
   z-index: 0;
-  height: 480px;
+  height: clamp(500px, 62vh, 640px);
   border: 1px solid var(--line);
   border-radius: 16px;
 }
@@ -3551,7 +3556,7 @@ optgroup {
 }
 
 @media (max-width: 1000px) {
-  .route-map { height: 360px; }
+  .route-map { height: 420px; }
 }
 
 /* Запасна растрова підкладка трохи насиченіша за стандартну; основна (векторна) малюється через MapLibre */

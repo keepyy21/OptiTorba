@@ -368,14 +368,17 @@
 .route-controls label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .route-controls select { width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font-size: 14px; }
 .route-variants { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
-.route-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.route-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
 .route-steps-card__total { font-size: 18px; font-weight: 700; margin: 6px 0 12px; }
 .route-step__leg { font-size: 13px; color: var(--brand); margin: 2px 0 4px; }
 .route-map--loading { display: flex; align-items: center; justify-content: center; color: var(--muted); background: var(--surface-2); }
 
-@media (max-width: 1000px) {
-  .route-controls,
+@media (max-width: 1120px) {
   .route-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1000px) {
+  .route-controls { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Мої кошики ---------- */
